@@ -1,0 +1,46 @@
+package _27670.q1;
+
+import java.util.Date;
+
+public class Supplier extends Category {
+    private final String supplierName;
+    private final String supplierEmail;
+    private final String supplierPhone;
+
+    public Supplier(int id, Date createdDate, Date updatedDate,
+                    String warehouseName, String location, String contactNumber,
+                    String categoryName, String categoryCode,
+                    String supplierName, String supplierEmail, String supplierPhone) {
+        super(id, createdDate, updatedDate, warehouseName, location, contactNumber,
+                categoryName, categoryCode);
+        requireNonBlank(supplierName, "supplierName");
+        requireMatches(supplierEmail, "^[\\w.-]+@[\\w.-]+\\.[A-Za-z]{2,}$", "supplierEmail must be valid");
+        requireMatches(supplierPhone, "\\d{10}", "supplierPhone must be 10 digits");
+        this.supplierName = supplierName;
+        this.supplierEmail = supplierEmail;
+        this.supplierPhone = supplierPhone;
+    }
+
+    public String getSupplierName() {
+        return supplierName;
+    }
+
+    public String getSupplierEmail() {
+        return supplierEmail;
+    }
+
+    public String getSupplierPhone() {
+        return supplierPhone;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " -> Supplier{" +
+                "supplierName='" + supplierName + '\'' +
+                ", supplierEmail='" + supplierEmail + '\'' +
+                ", supplierPhone='" + supplierPhone + '\'' +
+                '}';
+    }
+}
+
+
